@@ -85,8 +85,13 @@ object cursor {
 object juego {
     var partida = null
 
+
     method iniciar(personajeElegido) {
+        const musicaJuego = game.sound("musica_juego.ogg")
         partida = new Partida(personaje = personajeElegido)
         partida.iniciar()
+        musicaJuego.shouldLoop(true)
+        game.schedule(500, {musicaJuego.play()})
     }
 }
+
