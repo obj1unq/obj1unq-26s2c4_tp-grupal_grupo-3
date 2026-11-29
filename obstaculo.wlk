@@ -119,6 +119,8 @@ class Obstaculo {
     }
 
     method puntosQueAporta() 
+    method serRecogido() {}
+    method hacerEfecto(unaPartida){}
 }
 
 class ObstaculoTerrestre inherits Obstaculo {

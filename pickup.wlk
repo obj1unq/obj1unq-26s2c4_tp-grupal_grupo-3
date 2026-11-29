@@ -161,6 +161,8 @@ class Pickup {
         return colisionado
     }
 
+    method colisionar() {} 
+
 }
 
 class SumaDePuntos inherits Pickup {
