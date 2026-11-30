@@ -21,6 +21,8 @@ class Partida {
         text = "0"
     )
 
+    const musica = game.sound("musica_juego.ogg")
+
     method iniciar() {
         game.clear()
         fondo.iniciar(nivel.animacionFondo())
@@ -38,6 +40,9 @@ class Partida {
         game.onCollideDo(personaje, { objeto =>
             objeto.colisionar(self)
         })
+
+        musica.shouldLoop(true)
+        game.schedule(500, { musica.play() })
     }
 
     method cambiarPuntajeARestarPorObs(puntaje) {
@@ -89,17 +94,19 @@ class Partida {
     }
 
     method ganar() {
-        self.terminar(new Animacion(carpeta = "extras/ganaste", nombre = "fondo", cantidad = 8), "textos/ganaste.png")
+        self.terminar(new Animacion(carpeta = "extras/ganaste", nombre = "fondo", cantidad = 8), "textos/ganaste.png", game.sound("sonido_victoria.wav"))
     }
 
     method perder() {
-        self.terminar(new Animacion(carpeta = "extras/game-over", nombre = "fondo", cantidad = 8), "textos/game_over.png")
+        self.terminar(new Animacion(carpeta = "extras/game-over", nombre = "fondo", cantidad = 8), "textos/game_over.png", game.sound("sonido_derrota.wav"))
     }
 
-    method terminar(animacion, imagenMensaje) {
+    method terminar(animacion, imagenMensaje, sonidoFinal) {
+        musica.stop()
         game.clear()
         fondo.iniciar(animacion)
         game.addVisual(new TextoEstatico(position = game.at(4, 3), image = imagenMensaje))
+        sonidoFinal.play()
         game.schedule(3000, { game.stop() })
     }
 }
