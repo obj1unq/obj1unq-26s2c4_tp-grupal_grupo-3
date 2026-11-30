@@ -2,36 +2,47 @@ import menu.*
 import fondo.*
 import nivel.*
 import obstaculo.*
-import wollok.game.*
 import pickup.*
+import animacion.*
+import wollok.game.*
 
 class Partida {
     const property personaje
-    const marcador = new Texto(position = game.at(game.width() - 2, game.height() - 1), text = "Puntos: 0")
     var puntos = 0
     var nivel = nivel1
     var property puntajeARestarPorObs = 10
 
+    const etiquetaPuntos = new TextoEstatico (
+        position = game.at(game.width() - 3, game.height() - 1), 
+        image = "textos/puntos.png"
+    )
+    const marcador = new TextoDinamico(
+        position = game.at(game.width() - 2, game.height() - 1), 
+        text = "0"
+    )
+
+    const musica = game.sound("musica_juego.ogg")
+
     method iniciar() {
         game.clear()
         fondo.iniciar(nivel.animacionFondo())
+        game.addVisual(etiquetaPuntos)
         game.addVisual(marcador)
         personaje.iniciar()
+        
         generadorDeObstaculos.iniciar(
             { nivel.imagenesObstaculosTerrestres().anyOne() },
             { nivel.imagenesObstaculosAereos().anyOne() },
-            {puntosGanados => self.sumar(puntosGanados)}
+            { puntosGanados => self.sumar(puntosGanados) }
         )
-        game.onCollideDo(personaje, { obstaculo =>
-            game.say(personaje, "Opa! Me llevé puesto un obstaculo!")
-            obstaculo.colisionar()
-            self.restar(self.puntajeARestarPorObs())
-        })
         generadorDePickUps.iniciarP()
-        game.onCollideDo(personaje, { pickup =>
-            pickup.serRecogido()
-            pickup.hacerEfecto(self)
+
+        game.onCollideDo(personaje, { objeto =>
+            objeto.colisionar(self)
         })
+
+        musica.shouldLoop(true)
+        game.schedule(500, { musica.play() })
     }
 
     method cambiarPuntajeARestarPorObs(puntaje) {
@@ -63,7 +74,7 @@ class Partida {
     }
 
     method actualizarMarcador() {
-        marcador.text("Puntos: " + puntos)
+        marcador.text(puntos.toString())
     }
 
     method manejarCambioNivel(animacionTransicion) {
@@ -83,16 +94,19 @@ class Partida {
     }
 
     method ganar() {
-        self.terminar("GANASTE!")
+        self.terminar(new Animacion(carpeta = "extras/ganaste", nombre = "fondo", cantidad = 8), "textos/ganaste.png", game.sound("sonido_victoria.wav"))
     }
 
     method perder() {
-        self.terminar("GAME OVER")
+        self.terminar(new Animacion(carpeta = "extras/game-over", nombre = "fondo", cantidad = 8), "textos/game_over.png", game.sound("sonido_derrota.wav"))
     }
 
-    method terminar(mensaje) {
+    method terminar(animacion, imagenMensaje, sonidoFinal) {
+        musica.stop()
         game.clear()
-        game.addVisual(new Texto(position = game.center(), text = mensaje))
+        fondo.iniciar(animacion)
+        game.addVisual(new TextoEstatico(position = game.at(4, 3), image = imagenMensaje))
+        sonidoFinal.play()
         game.schedule(3000, { game.stop() })
     }
 }

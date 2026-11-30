@@ -1,12 +1,17 @@
 import personaje.*
 import partida.*
+import animacion.*
+import fondo.*
 import wollok.game.*
 
 object menu {
+    const animacionMenu = new Animacion(carpeta = "extras/menu", nombre = "fondo", cantidad = 8)
     const personajes = [personaje1, personaje2, personaje3]
     var numeroElegido = 0
+    
 
     method mostrar() {
+        fondo.iniciar(animacionMenu)
         personajes.forEach({ personaje => personaje.mostrarEnMenu() })
         game.addVisual(titulo)
         game.addVisual(ayudaElegir)
@@ -36,8 +41,7 @@ object menu {
     }
 }
 
-// Textos del menu
-class Texto {
+class TextoDinamico {
     const position
     var property text
 
@@ -46,25 +50,36 @@ class Texto {
     }
 }
 
-const titulo = new Texto(
-    position = game.at(6, 4),
-    text = "WORLD RUNNER"
+class TextoEstatico {
+    const position
+    var property image
+
+     method position() {
+        return position
+    }
+}
+
+// Textos del menu
+const titulo = new TextoEstatico(
+    position = game.at(game.width() / 2, 4),
+    image = "textos/titulo.png"
 )
 
-const ayudaElegir = new Texto(
-    position = game.at(6, 1),
-    text = "Flechas (<- ->): elegir personaje"
+const ayudaElegir = new TextoEstatico(
+    position = game.at(game.width() / 2, 0),
+    image = "textos/ayuda_elegir.png"
 )
 
-const ayudaJugar = new Texto(
-    position = game.at(6, 0),
-    text = "ENTER: jugar"
+const ayudaJugar = new TextoEstatico(
+    position = game.at(game.width() / 2, 0),
+    image = "textos/ayuda_jugar.png"
 )
 
 // Marca debajo del personaje elegido
 object cursor {
     method position() = menu.elegido().position().down(1)
     method text() = "^"
+    method textColor() = "FFFFFF"
 }
 
 object juego {
@@ -72,11 +87,8 @@ object juego {
 
 
     method iniciar(personajeElegido) {
-        const musicaJuego = game.sound("musica_juego.ogg")
         partida = new Partida(personaje = personajeElegido)
         partida.iniciar()
-        musicaJuego.shouldLoop(true)
-        game.schedule(500, {musicaJuego.play()})
     }
 }
 

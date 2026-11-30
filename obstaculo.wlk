@@ -105,13 +105,10 @@ class Obstaculo {
 
     method salioDePantalla() = self.position().x() < 0
 
-    method spawnear() {
-        game.addVisual(self)
-        position = game.at(12, 0)
-    }
-
-   method colisionar() {
+    method colisionar(partida) {
         colisionado = true
+        game.say(partida.personaje(), "Opa! Me llevé puesto un obstaculo!")
+        partida.restar(partida.puntajeARestarPorObs())
     }
 
     method colisionado() {

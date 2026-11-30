@@ -106,19 +106,19 @@ const personaje1 = new Personaje(
     animacionCorriendo = new Animacion(carpeta = "personaje-1", nombre = "corriendo", cantidad = 10),
     animacionSaltando = new Animacion(carpeta = "personaje-1", nombre = "saltando", cantidad = 10),
     animacionDeslizando = new Animacion(carpeta = "personaje-1", nombre = "deslizando", cantidad = 10),
-    posicionEnMenu = game.at(4, 3)
+    posicionEnMenu = game.at(game.width() / 2, 2)
 )
 
 const personaje2 = new Personaje(
     animacionCorriendo = new Animacion(carpeta = "personaje-2", nombre = "corriendo", cantidad = 8),
     animacionSaltando = new Animacion(carpeta = "personaje-2", nombre = "saltando", cantidad = 10),
     animacionDeslizando = new Animacion(carpeta = "personaje-2", nombre = "deslizando", cantidad = 5),
-    posicionEnMenu = game.at(6, 3)
+    posicionEnMenu = game.at((game.width() / 2) + 2, 2)
 )   
 
 const personaje3 = new Personaje(
     animacionCorriendo = new Animacion(carpeta = "personaje-3", nombre = "corriendo", cantidad = 8),
     animacionSaltando = new Animacion(carpeta = "personaje-3", nombre = "saltando", cantidad = 10),
     animacionDeslizando = new Animacion(carpeta = "personaje-3", nombre = "deslizando", cantidad = 10),
-    posicionEnMenu = game.at(8, 3)
+    posicionEnMenu = game.at((game.width() / 2) + 4, 2)
 )

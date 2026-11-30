@@ -64,48 +64,42 @@ object generadorDePickUps {
     method crearTurbo() {
         self.agregarP(new Turbo(
             position = game.at(game.width(), [3,1,2].anyOne()),
-            image = "turbo.png",
-            colisionado = false
+            image = "turbo.png"
         ))
     }
 
     method crearFreno() {
         self.agregarP(new Freno(
             position = game.at(game.width(), [3,1,2].anyOne()),
-            image = "freno.png",
-            colisionado = false
+            image = "freno.png"           
         ))
     }
 
     method crearSumaDePuntos() {
         self.agregarP(new SumaDePuntos(
             position = game.at(game.width(), [2,3].anyOne()),
-            image = "suma_de_puntos.png",
-            colisionado = false
+            image = "suma_de_puntos.png"
         ))
     }
 
     method crearSumaEnormeDePuntos() {
         self.agregarP(new SumaEnormeDePuntos(
             position = game.at(game.width(),3),
-            image = "suma_enorme_de_puntos.png",
-            colisionado = false
+            image = "suma_enorme_de_puntos.png"
         ))
     }
 
     method crearModoDificil() {
         self.agregarP(new ModoDificil(
             position = game.at(game.width(), [3,1,2].anyOne()),
-            image = "modo_dificil.png",
-            colisionado = false
+            image = "modo_dificil.png"
         ))
     }
 
     method crearModoNormal() {
         self.agregarP(new ModoNormal(
             position = game.at(game.width(), [3,1,2].anyOne()),
-            image = "modo_normal.png",
-            colisionado = false
+            image = "modo_normal.png"
         ))
     }
 
@@ -134,14 +128,11 @@ object generadorDePickUps {
     }
 }
 
-
-
-
 class Pickup {
     var property position
     var property image
-    var property colisionado
-      method desplazarP() {
+    
+    method desplazarP() {
         position = self.position().left(1)
     }
 
@@ -153,16 +144,10 @@ class Pickup {
     
     method hacerEfecto(unaPartida)
 
-   method colisionarP() {
-        colisionado = true
+    method colisionar(partida) {
+        self.serRecogido()
+        self.hacerEfecto(partida)
     }
-
-    method colisionadoP() {
-        return colisionado
-    }
-
-    method colisionar() {} 
-
 }
 
 class SumaDePuntos inherits Pickup {
